@@ -1,6 +1,8 @@
 package configmgr
 
 import (
+	"math"
+
 	"github.com/AdguardTeam/AdGuardHome/internal/client"
 	"github.com/AdguardTeam/golibs/errors"
 	"github.com/AdguardTeam/golibs/validate"
@@ -107,5 +109,5 @@ func (c *Client) Validate() (err error) {
 
 	// TODO(d.kolyshev):  Add more validations.
 
-	return nil
+	return validate.NoGreaterThan("upstreams_cache_size", c.UpstreamsCacheSize, math.MaxUint32)
 }

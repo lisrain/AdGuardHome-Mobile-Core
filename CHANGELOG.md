@@ -32,6 +32,56 @@ NOTE: Add new changes BELOW THIS COMMENT.
 NOTE: Add new changes ABOVE THIS COMMENT.
 -->
 
+## [v1.0.1] - 2026-12-06
+
+This release backports the relevant backend and web interface fixes from the
+upstream v1.0.1 release.  Changes to the DHCP, blocked services, safe search,
+and TLS features are not included.
+
+### Changed
+
+- Go dependencies have been updated to match upstream v1.0.1.
+
+### Fixed
+
+- The new web interface blanking out when the DNS server was not running or
+  its status check failed; it now explains the state and offers a retry.
+
+- Top *Upstreams* percentages in the new web interface not adding up to 100%.
+
+- Statistics percentages in the new web interface being formatted with an
+  inconsistent number of decimals.
+
+- A stale query log response resetting the search in the new web interface.
+
+- Tooltips in the new web interface becoming unreachable when the pointer
+  crossed the gap between a row and its card.
+
+- The dark theme colors and shadows in the new web interface not matching the
+  design system.
+
+- The custom filtering rules editor no longer being resizable.
+
+- Renaming a filter list disabling it, and filter list names not being
+  validated.
+
+- DNS rewrites to the same domain being rejected by the new web interface.
+
+- Query log HTTP API panicking on invalid `limit` and `offset` query parameter
+  values.
+
+- Query log error on shutdown.
+
+- Data races in the client storage during shutdown, ARP reloads, and client
+  filtering.
+
+- Caching behavior under reverse proxies.
+
+- DNS bootstrap resolvers not being closed when initialization failed.
+
+- Persistent client `upstreams_cache_size` values greater than `math.MaxUint32`
+  not being rejected.
+
 ## [v1.0.0] - 2026-11-19
 
 See also the [v1.0.0 GitHub milestone][ms-v1.0.0].

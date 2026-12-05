@@ -218,6 +218,9 @@ func (s *Storage) Start(ctx context.Context) (err error) {
 //
 // TODO(a.garipov):  Use context.
 func (s *Storage) Shutdown(_ context.Context) (err error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
 	close(s.done)
 
 	return s.upstreamManager.close()
@@ -242,17 +245,17 @@ func (s *Storage) periodicARPUpdate(ctx context.Context) {
 
 // ReloadARP reloads runtime clients from ARP, if configured.
 func (s *Storage) ReloadARP(ctx context.Context) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
 	if s.arpDB != nil {
 		s.addFromSystemARP(ctx)
 	}
 }
 
 // addFromSystemARP adds the IP-hostname pairings from the output of the arp -a
-// command.
+// command.  s.mu must be locked.
 func (s *Storage) addFromSystemARP(ctx context.Context) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-
 	if err := s.arpDB.Refresh(ctx); err != nil {
 		s.arpDB = arpdb.Empty{}
 		s.logger.ErrorContext(ctx, "refreshing arp container", slogutil.KeyError, err)
@@ -772,6 +775,9 @@ func (s *Storage) ClearUpstreamCache() {
 // ClientID or client IP address, and applies it to the filtering settings.
 // setts must not be nil.
 func (s *Storage) ApplyClientFiltering(id string, addr netip.Addr, setts *filtering.Settings) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
 	c, ok := s.index.findByClientID(ClientID(id))
 	if !ok {
 		c, ok = s.index.findByIP(addr)
