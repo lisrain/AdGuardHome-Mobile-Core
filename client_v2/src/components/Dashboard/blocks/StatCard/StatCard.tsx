@@ -98,7 +98,7 @@ export const StatCard = (props: StatCardProps) => {
         };
     });
 
-    const cursorLinePlugin = createCursorLinePlugin(untrack(() => props.color));
+    const cursorLinePlugin = createCursorLinePlugin(() => props.color);
 
     const externalTooltipHandler = createExternalTooltipHandler(
         () => tooltipEl,
