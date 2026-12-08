@@ -2,9 +2,8 @@ name: Release
 
 on:
   push:
-    # Release tags are bare version numbers such as v1.0.2.  The build version
-    # and version.json get the -mobile.YYYYMMDD suffix below; a tag that
-    # already contains it is used as is.
+    # Release tags are vX.Y.Z-mobile.YYYYMMDD.  A bare vX.Y.Z tag is still
+    # accepted and gets the -mobile.YYYYMMDD suffix appended below.
     tags:
       - 'v*'
   workflow_dispatch:

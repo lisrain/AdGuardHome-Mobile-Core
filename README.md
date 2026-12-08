@@ -11,61 +11,16 @@ DNS 代理、过滤规则、查询日志和统计能力，移除在手机上用�
 
 ## 与上游的关系
 
-- 代码基于上游 `master` 分支，基线为正式版 `v1.0.0`，并逐版回移了 `v1.0.1`
-  与 `v1.0.2` 中与本分支相关的后端与前端修复。
+- 代码基于上游 `AdguardTeam/AdGuardHome` 的 `master` 分支，基线为正式版
+  `v1.0.0`，并逐版回移了 `v1.0.1`、`v1.0.2` 中与本分支相关的后端与前端修复。
 - 本项目是独立维护的魔改分支，**不向上游提交**，也不接受上游对本分支的
   质量与安全背书。
 - 上游文档、社区和支持渠道不适用于本项目的裁剪行为。
-- 版本号格式为 `v1.0.2-mobile.YYYYMMDD`，其中 `YYYYMMDD` 是编译日期。
+- 版本号格式为 `vX.Y.Z-mobile.YYYYMMDD`，其中 `YYYYMMDD` 是编译日期。
 - 前端使用 `v1.0.0` 起默认提供的新版 SolidJS 界面（`client_v2`），并按本分支
   的功能裁剪；旧版 React 界面（`client/`）已移除。
 
-## 版本与上游同步
-
-本分支与上游共用版本号，但标签分开管理，避免同名标签互相覆盖。
-
-- **上游标签**统一放在 `refs/upstream-tags/*` 命名空间，引用方式为
-  `upstream-tags/v1.0.2`，不会出现在 `git tag` 列表里。
-- **本分支的发布标签**使用裸版本号（如 `v1.0.2`），指向本仓库的提交；
-  构建版本与 `version.json` 中的版本由 Release workflow 自动追加
-  `-mobile.YYYYMMDD` 后缀。
-- 不要把上游标签 fetch 到 `refs/tags/*`，否则会与本分支的发布标签同名
-  冲突；`tagOpt --no-tags` 用于阻止 Git 自动跟随上游标签。
-
-在新机器上克隆后，先执行一次：
-
-```powershell
-git remote add upstream https://github.com/AdguardTeam/AdGuardHome.git
-git config --replace-all remote.upstream.fetch '+refs/heads/*:refs/remotes/upstream/*'
-git config --add remote.upstream.fetch '+refs/tags/*:refs/upstream-tags/*'
-git config remote.upstream.tagOpt --no-tags
-git fetch upstream
-```
-
-日常同步与对比：
-
-```powershell
-# 查看上游两个版本之间的改动
-git log --oneline upstream-tags/v1.0.1..upstream-tags/v1.0.2
-
-# 查看本分支相对某个上游版本的全部差异
-git diff upstream-tags/v1.0.2..HEAD
-
-# 跟踪上游最新开发内容
-git fetch upstream
-git diff upstream-tags/v1.0.2..upstream/master
-```
-
-发布新版本时，先提交并推送 `master`，再打裸版本标签：
-
-```powershell
-git push origin master
-git tag -a v1.0.3 -m 'AdGuard Home Mobile Core v1.0.3'
-git push origin v1.0.3
-```
-
-标签推送后由 Release workflow 构建产物、创建 GitHub Release，并回写
-`version.json`；随后用 `gh release edit` 补充中文发版说明。
+标签管理、上游同步和发版流程等技术细节见 [AGENT.md](AGENT.md)。
 
 ## 保留的功能
 
