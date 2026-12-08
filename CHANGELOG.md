@@ -32,6 +32,38 @@ NOTE: Add new changes BELOW THIS COMMENT.
 NOTE: Add new changes ABOVE THIS COMMENT.
 -->
 
+## [v1.0.2] - 2026-12-08
+
+This release backports the upstream v1.0.2 security and bug fixes, as well as
+the web interface fixes completed upstream after v1.0.2.  Changes to the DHCP,
+blocked services, safe search, and TLS features are still not included.
+
+### Security
+
+- Fixed potential panics and added a more robust defence against them.  This
+  is [GHSA-8xv2-p3c9-j63f].
+
+### Changed
+
+- Go dependencies have been updated to match upstream v1.0.2, including
+  dnsproxy v0.87.0 and golibs v0.35.22.
+
+### Fixed
+
+- Request statistics in parallel mode when receiving a `SERVFAIL` response.
+
+- HTTPS upstreams leaving the TLS handshake timeout unset.
+
+- Rewrites sharing a domain but not an answer being indistinguishable in the
+  new web interface.
+
+- Hostname validation rejecting multi-label names in the new web interface.
+
+- IP addresses and names not being ordered transitively in the new web
+  interface.
+
+[GHSA-8xv2-p3c9-j63f]: https://github.com/AdguardTeam/golibs/security/advisories/GHSA-8xv2-p3c9-j63f
+
 ## [v1.0.1] - 2026-12-06
 
 This release backports the relevant backend and web interface fixes from the

@@ -11,12 +11,12 @@ DNS 代理、过滤规则、查询日志和统计能力，移除在手机上用�
 
 ## 与上游的关系
 
-- 代码基于上游 `master` 分支，基线为正式版 `v1.0.0`，并回移了 `v1.0.1`
-  中与本分支相关的后端与前端修复。
+- 代码基于上游 `master` 分支，基线为正式版 `v1.0.0`，并逐版回移了 `v1.0.1`
+  与 `v1.0.2` 中与本分支相关的后端与前端修复。
 - 本项目是独立维护的魔改分支，**不向上游提交**，也不接受上游对本分支的
   质量与安全背书。
 - 上游文档、社区和支持渠道不适用于本项目的裁剪行为。
-- 版本号格式为 `v1.0.1-mobile.YYYYMMDD`，其中 `YYYYMMDD` 是编译日期。
+- 版本号格式为 `v1.0.2-mobile.YYYYMMDD`，其中 `YYYYMMDD` 是编译日期。
 - 前端使用 `v1.0.0` 起默认提供的新版 SolidJS 界面（`client_v2`），并按本分支
   的功能裁剪；旧版 React 界面（`client/`）已移除。
 
@@ -136,10 +136,10 @@ Magisk / KernelSU / APatch 模块，或由任意启动脚本拉起：
 
 This is an unofficial, opinionated fork of AdGuard Home for Android root
 environments, based on upstream v1.0.0 with the relevant backend and web
-interface fixes backported from upstream v1.0.1. It keeps DNS serving,
-filtering, query logging, statistics and client identification, and removes
-DHCP, SafeSearch,
-blocked services, TLS/DoH/DoT/DoQ, client settings and pages, DNS access
+interface fixes backported from upstream v1.0.1 and v1.0.2. It keeps DNS
+serving, filtering, query logging, statistics and client identification, and
+removes DHCP, SafeSearch, blocked services, TLS/DoH/DoT/DoQ, client settings
+and pages, DNS access
 settings, Safe Browsing/Parental Control toggles, top clients, the setup guide,
 system service integration and non-Linux platforms. The UI is the SolidJS
 `client_v2` frontend introduced in v1.0.0, trimmed to the features above; only
