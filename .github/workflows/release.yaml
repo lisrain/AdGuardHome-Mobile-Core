@@ -89,6 +89,25 @@ jobs:
 
           BASE="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}"
 
+          git config user.name  'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+
+          # Re-releasing an older tag must neither roll version.json back nor
+          # produce a non-fast-forward push, so work on top of the branch head.
+          git fetch origin "${DEFAULT_BRANCH}"
+          git checkout -B "${DEFAULT_BRANCH}" "origin/${DEFAULT_BRANCH}"
+
+          current="$(jq -r '.version' version.json)"
+          current_base="${current%%-mobile.*}"
+          this_base="${VERSION%%-mobile.*}"
+          newest_base="$(printf '%s\n%s\n' "${current_base}" "${this_base}" | sort -V | tail -n1)"
+
+          if [ "${newest_base}" != "${this_base}" ] || [ "${current}" = "${VERSION}" ]; then
+            echo "version.json is at ${current}; not updating for ${VERSION}"
+
+            exit 0
+          fi
+
           jq --arg v "${VERSION}" \
              --arg b "${BASE}" \
              '.version = $v
@@ -99,8 +118,8 @@ jobs:
              version.json > version.json.tmp
           mv version.json.tmp version.json
 
-          git config user.name  'github-actions[bot]'
-          git config user.email 'github-actions[bot]@users.noreply.github.com'
           git add version.json
           git commit -m "chore: update version.json for ${VERSION}"
-          git push origin "HEAD:${{ github.event.repository.default_branch }}"
+          git push origin "${DEFAULT_BRANCH}"
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
