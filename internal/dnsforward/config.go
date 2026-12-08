@@ -25,6 +25,7 @@ import (
 	"github.com/AdguardTeam/golibs/stringutil"
 	"github.com/AdguardTeam/golibs/timeutil"
 	"github.com/AdguardTeam/golibs/validate"
+	"github.com/c2h5oh/datasize"
 )
 
 // Config represents the DNS filtering configuration of AdGuard Home.  The zero
@@ -341,7 +342,7 @@ func prepareCacheConfig(
 	maxTTL uint32,
 ) (prepared *proxy.Config, err error) {
 	if isEnabled {
-		cacheSize := int(size)
+		cacheSize := datasize.ByteSize(size)
 		err = validate.Positive("cache_size", cacheSize)
 		if err != nil {
 			return nil, fmt.Errorf("cache_enabled is true: %w", err)
