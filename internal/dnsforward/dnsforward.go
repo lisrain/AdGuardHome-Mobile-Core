@@ -565,8 +565,7 @@ func (s *Server) Prepare(ctx context.Context, conf *ServerConfig) (err error) {
 // prepareUpstreamSettings sets upstream DNS server settings.
 func (s *Server) prepareUpstreamSettings(ctx context.Context, boot upstream.Resolver) (err error) {
 	// Load upstreams either from the file, or from the settings
-	var upstreams []string
-	upstreams, err = s.conf.loadUpstreams(ctx, s.logger)
+	upstreams, isFile, err := s.conf.loadUpstreams(ctx, s.logger)
 	if err != nil {
 		return fmt.Errorf("loading upstreams: %w", err)
 	}
@@ -578,6 +577,12 @@ func (s *Server) prepareUpstreamSettings(ctx context.Context, boot upstream.Reso
 		PreferIPv6: s.conf.BootstrapPreferIPv6,
 	})
 	if err != nil {
+		if isFile {
+			// Don't return the original error as it may contain sensitive
+			// information.
+			err = errBadUpstreamFile
+		}
+
 		return fmt.Errorf("preparing upstream config: %w", err)
 	}
 
