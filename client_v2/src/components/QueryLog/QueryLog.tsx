@@ -31,7 +31,7 @@ import {
 } from 'panel/helpers/constants';
 import { getLogsUrlParams } from 'panel/helpers/helpers';
 
-import { filterLogsByStatus } from './helpers';
+import { filterLogsByStatus } from 'panel/helpers/queryLog';
 import type { NormalizedQueryLogItem, Filter } from 'panel/helpers/helpers';
 import type { RewriteEntry } from 'panel/api/model/rewriteEntry';
 import { Header } from './blocks/Header';
