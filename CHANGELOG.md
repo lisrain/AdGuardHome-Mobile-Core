@@ -32,6 +32,50 @@ NOTE: Add new changes BELOW THIS COMMENT.
 NOTE: Add new changes ABOVE THIS COMMENT.
 -->
 
+## [v1.0.3] - 2026-12-24
+
+This release backports the upstream v1.0.3 security and bug fixes.  Changes
+to the DHCP, blocked services, safe search, and TLS features, including
+ML-DSA certificates and the TLS API changes, are still not included.
+
+### Security
+
+- The contents of the DNS upstream file leaking to the web UI and logs.  This
+  is [GHSA-m4q5-2f42-6fcx].  The file is now validated on
+  `POST /control/dns_config` and its parse errors are no longer returned.
+
+- Go has been updated to 1.27.5 to mitigate the vulnerabilities fixed in Go
+  1.27.5.  This is [go-1.27.5].
+
+### Changed
+
+- Go dependencies have been updated to match upstream v1.0.3, including
+  dnsproxy v0.87.1, quic-go v0.66.0, x/net v0.65.0, and bbolt v1.5.1.
+
+### Fixed
+
+- ClientIDs in the Allowed clients and Disallowed clients lists being compared
+  case-sensitively, causing clients to be blocked or allowed incorrectly when
+  the letter case differed ([#8817]).
+
+- Form fields in the new web interface offering browser spellcheck, and
+  required-field errors on the login form not using the active language.
+
+- Requests blocked by a CNAME or IP address in the upstream answer being shown
+  with the *Rewritten* status and missing from the *Blocked* status filter in
+  the new web interface ([#8806]).
+
+- The upstream server check in the DNS settings using outdated localization
+  keys for the fallback and private reverse DNS sections.
+
+- The DNS rate limit description not mentioning that it applies to plain DNS
+  over UDP.
+
+[#8806]: https://github.com/AdguardTeam/AdGuardHome/issues/8806
+[#8817]: https://github.com/AdguardTeam/AdGuardHome/issues/8817
+[GHSA-m4q5-2f42-6fcx]: https://github.com/AdguardTeam/AdGuardHome/security/advisories/GHSA-m4q5-2f42-6fcx
+[go-1.27.5]: https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI
+
 ## [v1.0.2] - 2026-12-08
 
 This release backports the upstream v1.0.2 security and bug fixes, as well as
