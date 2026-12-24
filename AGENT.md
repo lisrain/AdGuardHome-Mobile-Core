@@ -95,5 +95,6 @@ npm run build-prod
 | v1.0.0 | v1.0.0-mobile.20261124 |
 | v1.0.1 | v1.0.1-mobile.20261205 |
 | v1.0.2 | v1.0.2-mobile.20261208 |
+| v1.0.3 | v1.0.3-mobile.20261224 |
 
 [upstream]: https://github.com/AdguardTeam/AdGuardHome
